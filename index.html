@@ -133,6 +133,9 @@ h1 small { font-weight: 400; font-size: .85rem; color: var(--muted); letter-spac
 .status b.warn { color: var(--error); font-weight: 600; }
 .overlay h2.fail-title { color: var(--error); }
 .fail-home { margin-top: 10px; }
+/* 일시정지 카드: 계속하기 아래에 이 판을 버리는 선택지 두 개 */
+.pause-more { display: flex; gap: 8px; justify-content: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pause-more .btn-ghost { padding: 8px 14px; font-size: .85rem; white-space: nowrap; }
 .btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 .95rem var(--font-body); padding: 10px 22px; border-radius: 999px; cursor: pointer; }
 .btn-primary:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pausebtn { border: 0; background: none; color: var(--ink); cursor: pointer; padding: 2px; margin-left: 4px; border-radius: 6px; display: inline-grid; place-items: center; vertical-align: middle; }
@@ -598,6 +601,10 @@ if (SEASON) document.documentElement.dataset.season = SEASON;
           <h2>일시정지</h2>
           <p id="pausedText"></p>
           <button type="button" class="btn-primary" id="resumeBtn">계속하기</button>
+          <div class="pause-more">
+            <button type="button" class="btn-ghost" id="pauseNew">새 문제로</button>
+            <button type="button" class="btn-ghost" id="pauseQuit">그만하고 목록으로</button>
+          </div>
         </div>
       </div>
       <div class="overlay" id="busy" hidden>
@@ -1533,6 +1540,10 @@ function SudokuGenFactory() {
   function setPaused(p) { if (!S || over() || busy || !!S.paused === p) return; S.paused = p; save(); render(); }
   $('pauseBtn').addEventListener('click', () => setPaused(true));
   $('resumeBtn').addEventListener('click', () => setPaused(false));
+  // 이 판 그만두기: 기록에는 남기지 않고 저장된 게임을 지운다 (이어하기 버튼도 사라짐)
+  function dropGame() { S = null; HS = null; noteMode = false; try { localStorage.removeItem(KEY); } catch (e) {} }
+  $('pauseNew').addEventListener('click', () => { if (!S || busy) return; const lv = S.level; dropGame(); startNew(lv); });
+  $('pauseQuit').addEventListener('click', () => { if (!S || busy) return; dropGame(); goHome(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && screen === 'game') setPaused(true); });
   $('undoBtn').addEventListener('click', undo);
   $('eraseBtn').addEventListener('click', erase);
@@ -1582,7 +1593,7 @@ function SudokuGenFactory() {
 </script>
 <script>
 // 버전: sw.js 의 CACHE, version.json 과 같은 숫자로 함께 올린다
-const APP_VERSION = 16;
+const APP_VERSION = 17;
 document.getElementById('ver').textContent = '버전 ' + APP_VERSION;
 
 // 서버의 최신 버전을 확인하고, 더 새로우면 저장된 파일을 지우고 새로 불러온다.
