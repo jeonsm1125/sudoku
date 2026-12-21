@@ -50,14 +50,14 @@ img { max-width: 100%; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10141B; --surface: #19202A; --ink: #E5E9F0; --muted: #8B96A8;
-    --line: #2C3544; --line-strong: #8D98AA; --grid-thin: #29313D; --grid-thick: #A9B3C4; --accent: #7F9CFF; --accent-ink: #0E1320;
+    --line: #2C3544; --line-strong: #8D98AA; --grid-thin: #29313D; --board-thin: #4A576D; --grid-thick: #C4CDDA; --accent: #7F9CFF; --accent-ink: #0E1320;
     --accent-soft: #263257; --peer: #1F2733; --same: #31406A; --error: #FF7B72;
     --error-soft: #3A1F1F; --hint: #4FD1A8; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10141B; --surface: #19202A; --ink: #E5E9F0; --muted: #8B96A8;
-  --line: #2C3544; --line-strong: #8D98AA; --grid-thin: #29313D; --grid-thick: #A9B3C4; --accent: #7F9CFF; --accent-ink: #0E1320;
+  --line: #2C3544; --line-strong: #8D98AA; --grid-thin: #29313D; --board-thin: #4A576D; --grid-thick: #C4CDDA; --accent: #7F9CFF; --accent-ink: #0E1320;
   --accent-soft: #263257; --peer: #1F2733; --same: #31406A; --error: #FF7B72;
   --error-soft: #3A1F1F; --hint: #4FD1A8; color-scheme: dark;
 }
@@ -161,7 +161,7 @@ h1 small { font-weight: 400; font-size: .85rem; color: var(--muted); letter-spac
 }
 .cell {
   position: relative; border: 0; margin: 0; padding: 0; background: var(--surface); color: var(--ink);
-  border-right: 1px solid var(--grid-thin); border-bottom: 1px solid var(--grid-thin);
+  border-right: 1px solid var(--board-thin, var(--grid-thin)); border-bottom: 1px solid var(--board-thin, var(--grid-thin));
   font-family: var(--font-digit); font-size: clamp(1.2rem, 5.6vw, 1.75rem); font-size: 6.4cqw; font-weight: 300;
   display: grid; place-items: center; cursor: pointer; min-width: 0; min-height: 0;
 }
@@ -382,7 +382,7 @@ if (SEASON) document.documentElement.dataset.season = SEASON;
 @media (prefers-color-scheme: dark) {
   :root[data-season="xmas"]:not([data-theme="light"]) {
     --bg: #0D1726; --surface: #142235; --ink: #EAF0F7; --muted: #8FA0B5;
-    --line: #26384F; --line-strong: #8FA0B5; --grid-thin: #213248; --grid-thick: #9CC9AF;
+    --line: #26384F; --line-strong: #8FA0B5; --grid-thin: #213248; --board-thin: #405A79; --grid-thick: #B6E0C8;
     --accent: #5FD08E; --accent-ink: #08140D; --accent-soft: #1D3D2D; --peer: #182A3E; --same: #26503A;
     --error: #FF7B72; --error-soft: #3A1F24; --hint: #F2C14E;
     --xmas-red: #E5535D; --xmas-red-soft: #3A1E26; --snow: #FFFFFF;
@@ -390,7 +390,7 @@ if (SEASON) document.documentElement.dataset.season = SEASON;
 }
 :root[data-season="xmas"][data-theme="dark"] {
   --bg: #0D1726; --surface: #142235; --ink: #EAF0F7; --muted: #8FA0B5;
-  --line: #26384F; --line-strong: #8FA0B5; --grid-thin: #213248; --grid-thick: #9CC9AF;
+  --line: #26384F; --line-strong: #8FA0B5; --grid-thin: #213248; --board-thin: #405A79; --grid-thick: #B6E0C8;
   --accent: #5FD08E; --accent-ink: #08140D; --accent-soft: #1D3D2D; --peer: #182A3E; --same: #26503A;
   --error: #FF7B72; --error-soft: #3A1F24; --hint: #F2C14E;
   --xmas-red: #E5535D; --xmas-red-soft: #3A1E26; --snow: #FFFFFF;
@@ -1539,7 +1539,7 @@ function SudokuGenFactory() {
 </script>
 <script>
 // 버전: sw.js 의 CACHE, version.json 과 같은 숫자로 함께 올린다
-const APP_VERSION = 13;
+const APP_VERSION = 14;
 document.getElementById('ver').textContent = '버전 ' + APP_VERSION;
 
 // 서버의 최신 버전을 확인하고, 더 새로우면 저장된 파일을 지우고 새로 불러온다.
