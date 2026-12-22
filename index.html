@@ -602,8 +602,8 @@ if (SEASON) document.documentElement.dataset.season = SEASON;
           <p id="pausedText"></p>
           <button type="button" class="btn-primary" id="resumeBtn">계속하기</button>
           <div class="pause-more">
-            <button type="button" class="btn-ghost" id="pauseNew">새 문제로</button>
-            <button type="button" class="btn-ghost" id="pauseQuit">그만하고 목록으로</button>
+            <button type="button" class="btn-ghost" id="pauseNew">새 문제</button>
+            <button type="button" class="btn-ghost" id="pauseQuit">난이도 다시 고르기</button>
           </div>
         </div>
       </div>
@@ -1126,7 +1126,10 @@ function SudokuGenFactory() {
     const showPause = !!S.paused && !over() && !busy;
     document.querySelector('.board-wrap').classList.toggle('is-paused', showPause);
     $('pausedBox').hidden = !showPause;
-    if (showPause) $('pausedText').textContent = LEVELS[S.level].label + ' · ' + fmt(S.seconds);
+    if (showPause) {
+      $('pausedText').textContent = LEVELS[S.level].label + ' · ' + fmt(S.seconds);
+      $('pauseNew').textContent = LEVELS[S.level].label + ' 새 문제'; // 예: 보통 새 문제 (같은 난이도, 다른 문제)
+    }
     $('pauseBtn').hidden = over();
     $('mistakes').textContent = mistakeText();
     $('mistakes').classList.toggle('warn', S.mistakes >= MAX_MISTAKES - 1);
@@ -1593,7 +1596,7 @@ function SudokuGenFactory() {
 </script>
 <script>
 // 버전: sw.js 의 CACHE, version.json 과 같은 숫자로 함께 올린다
-const APP_VERSION = 17;
+const APP_VERSION = 18;
 document.getElementById('ver').textContent = '버전 ' + APP_VERSION;
 
 // 서버의 최신 버전을 확인하고, 더 새로우면 저장된 파일을 지우고 새로 불러온다.
